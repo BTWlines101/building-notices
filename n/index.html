@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>임대차계약 안내</title>
+<!--
+  중도해지 안내 — 겉(화면 틀). 세입자 값은 하나도 없다: 번호가 맞으면 속(앱스 스크립트)에서 값을 받아 data-k 칸에 채운다.
+  새 세입자 때는 이 파일을 고치지 않는다 — 속(code.gs)의 NOTICES에 값만 더한다.
+  링크: https://btwlines101.github.io/building-notices/n/?b=nh (nh 남현 · pj 풍전 · un 우남)
+  디자인: 청구서형 · 팔레트 = 07_계기판_미결\02_기획\시안\포털_눌러보기\index.html :root · Lucide · Pretendard
+  글 원본: 3. 중도퇴실\중도퇴실_안내문_틀_v0.2.md
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#2B2D24; --ink2:#6E705F; --ink3:#A3A493; --line:#E4E2D6; --line2:#F0EFE7; --bg:#F8F7F1;
+  --olive:#6B7A3A; --oliveb:#E8ECD8; --rose:#A85B70; --roseb:#F3E1E6; --teal:#2C6E7F; --tealb:#DFEDF0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:14.5px;line-height:1.7;letter-spacing:-.2px;word-break:keep-all;padding:20px 12px 40px;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.sheet{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ico{width:16px;height:16px;stroke-width:1.8;flex:none}
+.mark{width:22px;height:22px;border-radius:6px;background:var(--olive);position:relative;flex:none}
+.mark:after{content:"";position:absolute;inset:6px;border:2px solid #fff;border-radius:50%}
+.tag{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--teal);background:var(--tealb);border-radius:20px;padding:2px 10px}
+
+/* 본인 확인 */
+#gate,#list{max-width:400px;margin:36px auto 0}
+.ghead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.gbody{padding:26px 22px 24px}
+.gic{width:40px;height:40px;border-radius:10px;background:var(--tealb);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.gic svg{width:20px;height:20px;stroke-width:1.8}
+.gbody h1{font-size:18px;font-weight:700;letter-spacing:-.4px}
+.gbody p{margin-top:6px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.gbody label{display:block;margin-top:20px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.gbody input{width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-size:17px;letter-spacing:.04em;color:var(--ink);border:1px solid var(--line);border-radius:10px;outline:none;font-variant-numeric:tabular-nums;background:#fff}
+.gbody input::placeholder{color:#CFCFC2;letter-spacing:.02em}
+.gbody input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--tealb)}
+.hint{display:flex;align-items:center;gap:6px;margin-top:8px;padding:7px 10px;border-radius:8px;background:var(--tealb);color:var(--teal);font-size:12.5px;font-weight:600}
+.hint svg{width:14px;height:14px;flex:none}
+.gbody button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--olive);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.gbody button:disabled{opacity:.55}
+.err{margin-top:10px;min-height:1.3em;font-size:13px;color:var(--rose)}
+.gfoot{padding:12px 22px;border-top:1px solid var(--line);background:#FCFBF7;font-size:12px;color:var(--ink3)}
+.pick{list-style:none;margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pick li{border-bottom:1px solid var(--line2)}
+.pick li:last-child{border-bottom:0}
+.pick button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-size:14px}
+.pick button span:last-child{font-size:12.5px;color:var(--ink3)}
+
+/* 안내문 */
+.head{padding:22px 24px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.head h1{margin-top:18px;font-size:21px;font-weight:700;letter-spacing:-.5px;line-height:1.4}
+.sub{margin-top:4px;color:var(--ink2);font-size:13px}
+.meta{margin-top:16px;display:grid;grid-template-columns:64px 1fr;row-gap:6px;font-size:13.5px}
+.meta dt{color:var(--ink3)}
+.body{padding:6px 24px 8px}
+.greet{padding:18px 0;border-bottom:1px solid var(--line2);font-size:14px}
+section{padding:20px 0 18px;border-bottom:1px solid var(--line2)}
+section:last-child{border-bottom:0}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:15px;font-weight:700}
+.sh .no{color:var(--teal);font-variant-numeric:tabular-nums}
+.sh .ico{color:var(--teal)}
+.fill{font-weight:600;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.ga{list-style:none}
+.ga > li{display:grid;grid-template-columns:22px 1fr;margin-bottom:9px}
+.ga > li:last-child{margin-bottom:0}
+.ga > li > b{color:var(--teal);font-weight:600}
+.rows{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.rows .r{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line2)}
+.rows .r:last-child{border-bottom:0}
+.rows .r > span:first-child{color:var(--ink2);flex:none}
+.rows .r > span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{margin-top:10px;padding:12px 14px;border-radius:8px;border-left:3px solid var(--k);background:var(--kb);font-size:13.5px}
+.note .t{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--k);margin-bottom:4px}
+.note ul{list-style:none}
+.note li{position:relative;padding-left:11px}
+.note li:before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--k)}
+.note.teal{--k:var(--teal);--kb:var(--tealb)}
+.note.rose{--k:var(--rose);--kb:var(--roseb)}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:12px;border:1px dashed var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--olive)}
+.flow .ico{color:var(--ink3);width:14px;height:14px}
+.lbl{display:block;margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--ink2)}
+.lbl:first-of-type{margin-top:0}
+p.tx{font-size:14px}
+table.rate{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+.rate th{background:#FCFBF7;color:var(--ink2);font-weight:600;text-align:left;padding:8px 14px;border-bottom:1px solid var(--line)}
+.rate td{padding:9px 14px;border-bottom:1px solid var(--line2)}
+.rate tr:last-child td{border-bottom:0}
+.rate td:last-child,.rate th:last-child{text-align:right}
+.fine{margin-top:10px;font-size:12.5px;color:var(--ink3)}
+.linkbtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 16px 8px 14px;border-radius:999px;background:var(--teal);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.1px;text-decoration:none;box-shadow:0 1px 2px rgba(44,110,127,.25)}
+.linkbtn .ico{width:15px;height:15px;stroke-width:2}
+.linkbtn .ico.sm{width:13px;height:13px;opacity:.75}
+.foot{padding:18px 24px 22px;border-top:1px solid var(--line);background:#FCFBF7;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.foot .d{font-size:13px;color:var(--ink2)}
+.foot .n{margin-top:2px;font-size:15px;font-weight:700}
+.foot .c{font-size:12.5px;color:var(--ink3);text-align:right}
+@media (max-width:420px){
+  body{padding:12px 8px 32px}
+  .head{padding:20px 18px 18px}
+  .body{padding:4px 18px 6px}
+  .foot{padding:16px 18px 20px}
+  .rows .r{padding:9px 12px}
+  .rate th,.rate td{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ① 본인 확인 -->
+<div class="sheet" id="gate">
+  <div class="ghead"><i class="mark"></i><span class="bname">임대인</span><span class="tag">안내문</span></div>
+  <div class="gbody">
+    <div class="gic"><i data-lucide="lock-keyhole"></i></div>
+    <h1>본인 확인</h1>
+    <p>안내문은 수신인만 확인하실 수 있습니다.<br>등록된 휴대폰 번호 입력 바랍니다.</p>
+    <label for="pin">휴대폰 번호</label>
+    <input id="pin" type="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="01012345678">
+    <div class="hint"><i data-lucide="info"></i>010 포함 숫자만 입력 바랍니다 (- 없이)</div>
+    <button id="go" type="button">확인</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="gfoot">문의사항은 임대인에게 연락 바랍니다.</div>
+</div>
+
+<!-- ② 관리자 목록 -->
+<div class="sheet" id="list" hidden>
+  <div class="ghead"><i class="mark"></i><span>안내문 목록</span><span class="tag">관리자</span></div>
+  <div class="gbody">
+    <h1>열어 볼 안내문</h1>
+    <ul class="pick" id="pick"></ul>
+  </div>
+</div>
+
+<!-- ③ 안내문 (값은 data-k 칸에 채워진다) -->
+<div class="sheet" id="doc" hidden>
+  <div class="head">
+    <div class="brand"><i class="mark"></i><span data-k="building"></span><span class="tag">중도해지 안내</span></div>
+    <h1>임대차계약 중도해지 안내</h1>
+    <p class="sub">계약기간 중 중도퇴실(중도해지) 진행 절차 및 조건 안내입니다.</p>
+    <dl class="meta">
+      <dt>수신</dt><dd><span class="fill" data-k="name"></span> 님</dd>
+      <dt>제목</dt><dd>임대차계약 기간 중 중도퇴실(중도해지) 관련 안내</dd>
+      <dt>안내일</dt><dd><span class="fill" data-k="date"></span></dd>
+    </dl>
+  </div>
+
+  <div class="body">
+    <p class="greet">
+      안녕하십니까, <span class="fill" data-k="building"></span> 임대인입니다.
+      <span class="fill" data-k="name"></span> 님의 중도퇴실 의사를 전달받았습니다.
+      계약기간 중 중도해지와 관련한 진행 절차 및 조건을 아래와 같이 안내드리오니, 내용 확인 바랍니다.
+    </p>
+
+    <section>
+      <div class="sh"><i data-lucide="file-text" class="ico"></i><span class="no">1.</span>계약 정보</div>
+      <div class="rows">
+        <div class="r"><span>임대목적물</span><span class="fill"><span data-k="building"></span> <span data-k="room"></span></span></div>
+        <div class="r"><span>임차인</span><span class="fill" data-k="name"></span></div>
+        <div class="r"><span>계약기간</span><span><span class="fill" data-k="term"></span> (<span data-k="termLen"></span>)</span></div>
+        <div class="r"><span>중도퇴실 의사 전달일</span><span class="fill" data-k="told"></span></div>
+        <div class="r"><span>희망 퇴실일</span><span class="fill" data-k="want"></span></div>
+        <div class="r"><span>잔여 계약기간</span><span><span class="fill" data-k="remain"></span><br><small style="color:var(--ink3)">희망 퇴실일 기준 · 참고</small></span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><i data-lucide="scale" class="ico"></i><span class="no">2.</span>중도해지 원칙</div>
+      <ul class="ga">
+        <li><b>가.</b><span>임대차계약은 계약기간 만료일까지 유지함을 원칙으로 합니다.</span></li>
+        <li><b>나.</b><span>임차인 사정에 의한 중도퇴실은 임대인의 동의가 있는 경우에 한하여 진행할 수 있으며, 아래 제3항부터 제5항까지의 조건에 동의하시는 경우 중도해지에 동의해 드립니다.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sh"><i data-lucide="user-round-plus" class="ico"></i><span class="no">3.</span>신규 임차인 계약 조건 안내</div>
+      <ul class="ga">
+        <li><b>가.</b><span>중개사무소를 통한 신규 임차인 모집 바랍니다.</span></li>
+        <li><b>나.</b><span>계약 조건(현행 기준)</span></li>
+      </ul>
+      <div class="rows" style="margin-top:8px">
+        <div class="r"><span>보증금</span><span class="fill" data-k="deposit"></span></div>
+        <div class="r"><span>월 임대료</span><span class="fill" data-k="rent"></span></div>
+        <div class="r"><span>관리비</span><span class="fill" data-k="fee"></span></div>
+        <div class="r"><span>계약기간</span><span class="fill" data-k="newTerm"></span></div>
+      </div>
+      <ul class="ga" style="margin-top:14px"><li><b>다.</b><span>보증금 조정</span></li></ul>
+      <div class="note teal">
+        <div class="t"><i data-lucide="info" class="ico"></i>현행 기준 유지 원칙 · 보증금 조정은 건별 확인</div>
+        <ul>
+          <li>보증금 조정은 개별 문의 시 검토하며, 보증금 금액에 따라 월 임대료 및 관리비가 변경되므로 건별 확인 바랍니다.</li>
+          <li>당사 타 세대 임대 현황에 따라 현행 기준 외의 조건은 수용이 어려울 수 있습니다.</li>
+        </ul>
+      </div>
+      <ul class="ga" style="margin-top:14px"><li><b>라.</b><span>중개보수</span></li></ul>
+      <div class="note rose">
+        <div class="t"><i data-lucide="circle-alert" class="ico"></i>신규 임차인 중개보수는 중도퇴실 임차인 부담</div>
+        <ul>
+          <li>중개보수는 반환 보증금에서 차감하여 임대인이 중개사무소에 지급합니다.</li>
+          <li>영수증(현금영수증 등)은 임차인 명의로 발급 처리합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><i data-lucide="key-round" class="ico"></i><span class="no">4.</span>퇴실일 및 보증금 반환 안내</div>
+      <div class="flow">
+        <span>보증금 반환일</span><i data-lucide="equal" class="ico"></i>
+        <span>임대료·관리비 부과 종료일</span><i data-lucide="equal" class="ico"></i>
+        <span>신규 임차인 입주일</span>
+      </div>
+      <ul class="ga">
+        <li><b>가.</b><span>희망 퇴실일(<span class="fill" data-k="want"></span>)은 해당 일자에 맞추어 신규 임차인이 입주하는 경우에 가능하며, 그렇지 않은 경우 퇴실일 조정이 필요할 수 있습니다.</span></li>
+        <li><b>나.</b><span>신규 임차인 입주 전에 먼저 퇴실(이사)하실 수 있습니다. 다만, 보증금은 신규 임차인 입주일(보증금 납입일)에 반환되며, 월 임대료 및 관리비(주차비 · 수도요금 등 포함)는 같은 날까지 부과됩니다.</span></li>
+        <li><b>다.</b><span>퇴실 당일 절차(룸체크, 공과금 정산)는 별도 퇴실 안내에 따릅니다.<br><a class="linkbtn" id="exitLink" href="#" target="_blank" rel="noopener"><i data-lucide="door-open" class="ico"></i>퇴실 안내 바로가기<i data-lucide="arrow-up-right" class="ico sm"></i></a></span></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sh"><i data-lucide="receipt" class="ico"></i><span class="no">5.</span>중도퇴실 위약금 안내</div>
+      <span class="lbl">가. 부과 취지</span>
+      <p class="tx">임차인 변경 시 신규 계약 준비, 중개사무소 요청사항 처리, 신규 임차인과의 조건 협의, 계약 체결, 보증보험 가입, 입주 초기 민원 대응 등 실질적인 비용과 업무가 발생하며, 이에 상당한 시간과 노력이 소요됩니다. 또한 계약기간 중 해지는 계약기간 미준수에 해당하므로, 아래 기준에 따라 임대차계약 중도해지 요청에 따른 위약금을 안내드립니다.</p>
+
+      <span class="lbl">나. 산정 기준 — 잔여 계약기간과 거주 이력을 함께 고려 (월 임대료 + 관리비 기준)</span>
+      <table class="rate">
+        <thead><tr><th>잔여 계약기간 (신규 임차인 입주일 기준)</th><th>산정 기준</th></tr></thead>
+        <tbody>
+          <tr><td>1년 6개월 이상</td><td>3개월분</td></tr>
+          <tr><td>1년 이상 ~ 1년 6개월 미만</td><td>2개월분</td></tr>
+          <tr><td>1년 미만</td><td>1개월분</td></tr>
+        </tbody>
+      </table>
+      <p class="tx" style="margin-top:10px">거주 이력(거주 중 민원(고성 · 소음 등), 임대인과의 분쟁, 월 임대료 · 관리비 연체 여부)이 양호한 경우, 임대인의 결정에 따라 최소 1개월분(월 임대료 + 관리비)으로 하향 조정할 수 있습니다.</p>
+
+      <span class="lbl" style="margin-top:14px">다. 적용 기준</span>
+      <p class="tx" id="applyDown"><span class="fill" data-k="name"></span> 님의 경우 잔여 계약기간 기준 <span class="fill" data-k="band"></span>에 해당하나, 최소 기준인 <span class="fill" data-k="apply"></span>(월 임대료 + 관리비)으로 하향 적용하여 동의 여부 확인 요청드립니다.</p>
+      <p class="tx" id="applySame" hidden><span class="fill" data-k="name"></span> 님의 경우 잔여 계약기간 기준 <span class="fill" data-k="apply"></span>(월 임대료 + 관리비)에 해당하여, 동의 여부 확인 요청드립니다.</p>
+
+      <p class="fine">라. 본 위약금은 법적 의무가 아닌, 계약기간 중 중도해지 동의에 따른 조건입니다.</p>
+    </section>
+
+    <section>
+      <div class="sh"><i data-lucide="message-square-text" class="ico"></i><span class="no">6.</span>동의 및 회신</div>
+      <ul class="ga">
+        <li><b>가.</b><span>본 안내 내용 확인 후 문자 또는 카카오톡으로 동의 여부 회신 바랍니다.</span></li>
+        <li><b>나.</b><span>동의 회신 후 중개사무소 매물 의뢰 바랍니다.</span></li>
+        <li><b>다.</b><span>위&nbsp;조건 미동의 시 중도해지 동의는 어려우며, 임대차계약은 계약기간 만료일까지 유지됩니다.</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="foot">
+    <div><div class="d"><span class="fill" data-k="date"></span></div><div class="n"><span data-k="building"></span> 임대인</div></div>
+    <div class="c">문의사항은<br>임대인에게 연락 바랍니다.</div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+(function () {
+  // 속(앱스 스크립트) 주소 — 배포 뒤 한 번만 넣는다. 세입자가 바뀌어도 그대로.
+  var API = 'https://script.google.com/macros/s/AKfycbz1_0X0rayam2Z1ldxaePXmk58TQ6RCFK--JpFxgzuFN3yKOhVzizP-m2MYkEMB-ykZ/exec';
+  var BUILDINGS = { nh: '남현오피스텔', pj: '풍전오피스텔', un: '우남오피스텔' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var b = new URLSearchParams(location.search).get('b');
+  if (BUILDINGS[b]) {
+    document.querySelector('#gate .bname').textContent = BUILDINGS[b];
+    document.title = BUILDINGS[b] + ' 안내';
+  }
+  if (window.lucide) lucide.createIcons();
+
+  // 미리보기(내 PC)에서는 window.ASK로 갈아 끼운다 — 깃허브 판에는 없다.
+  var ask = window.ASK || function (body) {
+    return fetch(API, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  };
+
+  var pinBox = $('pin'), btn = $('go'), err = $('err');
+  var adminPin = '';
+  pinBox.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+  pinBox.addEventListener('input', function () {
+    var d = pinBox.value.replace(/\D/g, '').slice(0, 11);
+    if (d.slice(0, 2) === '01') {
+      if (d.length > 7) d = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      else if (d.length > 3) d = d.slice(0, 3) + '-' + d.slice(3);
+    }
+    pinBox.value = d;
+  });
+  btn.addEventListener('click', check);
+
+  function check() {
+    var pin = pinBox.value.replace(/\D/g, '');
+    if (!/^(01\d{8,9}|\d{6})$/.test(pin)) { err.textContent = '휴대폰 번호를 정확히 입력 바랍니다.'; return; }
+    btn.disabled = true; err.textContent = '';
+    ask({ pin: pin }).then(function (r) {
+      btn.disabled = false;
+      if (r && r.ok && r.notice) return show(r.notice);
+      if (r && r.ok && r.list) { adminPin = pin; return pickList(r.list); }
+      err.textContent = (r && r.locked)
+        ? '확인 요청이 많아 잠시 멈췄습니다. 10분 뒤 다시 시도 바랍니다.'
+        : '번호가 일치하지 않습니다. 다시 확인 바랍니다.';
+    }).catch(function () { btn.disabled = false; err.textContent = '잠시 후 다시 시도 바랍니다.'; });
+  }
+
+  function pickList(list) {
+    $('gate').hidden = true; $('list').hidden = false;
+    var ul = $('pick'); ul.innerHTML = '';
+    list.forEach(function (n) {
+      var li = document.createElement('li'), bt = document.createElement('button');
+      var a = document.createElement('span'), c = document.createElement('span');
+      a.textContent = n.title; c.textContent = n.date;
+      bt.appendChild(a); bt.appendChild(c);
+      bt.addEventListener('click', function () {
+        ask({ pin: adminPin, id: n.id }).then(function (r) { if (r && r.ok && r.notice) show(r.notice); });
+      });
+      li.appendChild(bt); ul.appendChild(li);
+    });
+  }
+
+  function show(n) {
+    document.querySelectorAll('[data-k]').forEach(function (el) {
+      var v = n[el.getAttribute('data-k')];
+      el.textContent = v == null ? '' : v;
+    });
+    $('exitLink').href = n.exitLink || '#';
+    $('exitLink').hidden = !n.exitLink;
+    var same = n.band === n.apply;
+    $('applyDown').hidden = same; $('applySame').hidden = !same;
+    document.title = n.building + ' 임대차계약 중도해지 안내';
+    $('gate').hidden = true; $('list').hidden = true; $('doc').hidden = false;
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>
